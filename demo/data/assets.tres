@@ -1,4 +1,4 @@
-[gd_resource type="Terrain3DAssets" load_steps=11 format=3 uid="uid://dal3jhw6241qg"]
+[gd_resource type="Terrain3DAssets" format=3 uid="uid://dal3jhw6241qg"]
 
 [ext_resource type="PackedScene" uid="uid://bn5nf4esciwex" path="res://demo/assets/models/LODExample.tscn" id="1_4jrdu"]
 [ext_resource type="Texture2D" uid="uid://c88j3oj0lf6om" path="res://demo/assets/textures/rock023_alb_ht.png" id="2_pog6b"]
@@ -20,26 +20,30 @@ distance_fade_max_distance = 96.0
 name = "TextureCard"
 generated_type = 1
 height_offset = 0.5
+density = 10.0
 material_override = SubResource("StandardMaterial3D_b2vqk")
 last_lod = 0
 last_shadow_lod = 0
 lod0_range = 128.0
+resource_name = "TextureCard"
 
 [sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_or12t"]
 name = "LODExample"
 id = 1
 scene_file = ExtResource("1_4jrdu")
 height_offset = 0.5
+density = 10.0
 last_lod = 3
 last_shadow_lod = 3
+resource_name = "LODExample"
 
 [sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_lha57"]
 name = "Cliff"
 albedo_texture = ExtResource("2_pog6b")
 normal_texture = ExtResource("3_wncaf")
-normal_depth = 1.0
-ao_strength = 2.0
+ao_strength = 1.0
 roughness = -0.05
+resource_name = "Cliff"
 
 [sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_od0q7"]
 name = "Grass"
@@ -47,10 +51,10 @@ id = 1
 albedo_color = Color(0.67451, 0.74902, 0.686275, 1)
 albedo_texture = ExtResource("3_g8f2m")
 normal_texture = ExtResource("4_aw5y1")
-normal_depth = 1.0
-ao_strength = 2.0
+ao_strength = 1.0
 uv_scale = 0.2
 detiling_rotation = 0.161
+resource_name = "Grass"
 
 [resource]
 mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_2qf8x"), SubResource("Terrain3DMeshAsset_or12t")])

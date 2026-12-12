@@ -5,8 +5,8 @@ extends Node
 
 
 func _ready():
-	if not Engine.is_editor_hint() and has_node("UI"):
-		$UI.player = $Player
+	#if not Engine.is_editor_hint() and has_node("UI"):
+	#	$UI.player = $Player
 
 	# Load Sky3D into the demo environment if enabled
 	if Engine.is_editor_hint() and has_node("Environment") and \
