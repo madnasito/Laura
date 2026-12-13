@@ -1,0 +1,246 @@
+{
+    "asset": {
+        "generator": "Quaternius Nature Pack splitter",
+        "version": "2.0"
+    },
+    "scene": 0,
+    "scenes": [
+        {
+            "name": "Scene",
+            "nodes": [
+                0
+            ]
+        }
+    ],
+    "nodes": [
+        {
+            "mesh": 0,
+            "name": "Bush_Small_Flowers"
+        }
+    ],
+    "materials": [
+        {
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "extensions": {
+                "KHR_materials_specular": {
+                    "specularFactor": 0
+                },
+                "KHR_materials_ior": {
+                    "ior": 1.4500000476837158
+                }
+            },
+            "name": "Bush_Leaves",
+            "pbrMetallicRoughness": {
+                "baseColorTexture": {
+                    "index": 0
+                },
+                "metallicFactor": 0,
+                "roughnessFactor": 0
+            }
+        },
+        {
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "extensions": {
+                "KHR_materials_specular": {
+                    "specularFactor": 0
+                },
+                "KHR_materials_ior": {
+                    "ior": 1.4500000476837158
+                }
+            },
+            "name": "Flowers",
+            "pbrMetallicRoughness": {
+                "baseColorTexture": {
+                    "index": 1
+                },
+                "metallicFactor": 0,
+                "roughnessFactor": 0
+            }
+        }
+    ],
+    "meshes": [
+        {
+            "name": "Bush_Small_Flowers",
+            "primitives": [
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 3,
+                    "material": 0
+                },
+                {
+                    "attributes": {
+                        "POSITION": 4,
+                        "NORMAL": 5,
+                        "TEXCOORD_0": 6
+                    },
+                    "indices": 7,
+                    "material": 1
+                }
+            ]
+        }
+    ],
+    "accessors": [
+        {
+            "componentType": 5126,
+            "count": 380,
+            "type": "VEC3",
+            "min": [
+                -0.9510899597825518,
+                -0.24595955458431773,
+                -0.3605631349907155
+            ],
+            "max": [
+                0.9521088172456499,
+                0.5324101484328134,
+                0.3632673307264963
+            ],
+            "bufferView": 0
+        },
+        {
+            "componentType": 5126,
+            "count": 380,
+            "type": "VEC3",
+            "bufferView": 1
+        },
+        {
+            "componentType": 5126,
+            "count": 380,
+            "type": "VEC2",
+            "bufferView": 2
+        },
+        {
+            "bufferView": 3,
+            "componentType": 5123,
+            "count": 570,
+            "type": "SCALAR"
+        },
+        {
+            "componentType": 5126,
+            "count": 98,
+            "type": "VEC3",
+            "min": [
+                -0.9736394389382306,
+                -0.010395457838389438,
+                -0.33324814346165005
+            ],
+            "max": [
+                0.9308779592056564,
+                0.5708726819793237,
+                0.4011683990566615
+            ],
+            "bufferView": 4
+        },
+        {
+            "componentType": 5126,
+            "count": 98,
+            "type": "VEC3",
+            "bufferView": 5
+        },
+        {
+            "componentType": 5126,
+            "count": 98,
+            "type": "VEC2",
+            "bufferView": 6
+        },
+        {
+            "bufferView": 7,
+            "componentType": 5123,
+            "count": 252,
+            "type": "SCALAR"
+        }
+    ],
+    "bufferViews": [
+        {
+            "buffer": 0,
+            "byteOffset": 0,
+            "byteLength": 4560,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 4560,
+            "byteLength": 4560,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 9120,
+            "byteLength": 3040,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 12160,
+            "byteLength": 1140,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 13300,
+            "byteLength": 1176,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 14476,
+            "byteLength": 1176,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 15652,
+            "byteLength": 784,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 16436,
+            "byteLength": 504,
+            "target": 34963
+        }
+    ],
+    "buffers": [
+        {
+            "byteLength": 16940,
+            "uri": "bush_small_flowers.bin"
+        }
+    ],
+    "extensionsUsed": [
+        "KHR_materials_ior",
+        "KHR_materials_specular"
+    ],
+    "textures": [
+        {
+            "source": 0,
+            "sampler": 0
+        },
+        {
+            "source": 1,
+            "sampler": 0
+        }
+    ],
+    "images": [
+        {
+            "mimeType": "image/png",
+            "name": "Bush_Leaves",
+            "uri": "Quaternius%20Nature%20Pack_Bush_Leaves.png"
+        },
+        {
+            "mimeType": "image/png",
+            "name": "Flowers",
+            "uri": "Quaternius%20Nature%20Pack_Flowers.png"
+        }
+    ],
+    "samplers": [
+        {
+            "magFilter": 9729,
+            "minFilter": 9987
+        }
+    ]
+}

@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://dcrop3dtrqslp" path="res://assets/3d/nature/quaternius/gltf/palm_tree_3.gltf" id="1_model"]
+
+[node name="PalmTree3" instance=ExtResource("1_model")]

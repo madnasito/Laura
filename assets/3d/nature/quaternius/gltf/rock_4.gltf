@@ -1,0 +1,111 @@
+{
+    "asset": {
+        "generator": "Quaternius Nature Pack splitter",
+        "version": "2.0"
+    },
+    "scene": 0,
+    "scenes": [
+        {
+            "name": "Scene",
+            "nodes": [
+                0
+            ]
+        }
+    ],
+    "nodes": [
+        {
+            "mesh": 0,
+            "name": "Rock_4"
+        }
+    ],
+    "materials": [
+        {
+            "doubleSided": true,
+            "name": "Rock"
+        }
+    ],
+    "meshes": [
+        {
+            "name": "Rock_4",
+            "primitives": [
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 3,
+                    "material": 0
+                }
+            ]
+        }
+    ],
+    "accessors": [
+        {
+            "componentType": 5126,
+            "count": 624,
+            "type": "VEC3",
+            "min": [
+                -0.4661616384983063,
+                -0.20960000157356262,
+                -0.563181459903717
+            ],
+            "max": [
+                0.393062025308609,
+                1.9433624744415283,
+                0.24923357367515564
+            ],
+            "bufferView": 0
+        },
+        {
+            "componentType": 5126,
+            "count": 624,
+            "type": "VEC3",
+            "bufferView": 1
+        },
+        {
+            "componentType": 5126,
+            "count": 624,
+            "type": "VEC2",
+            "bufferView": 2
+        },
+        {
+            "bufferView": 3,
+            "componentType": 5123,
+            "count": 1368,
+            "type": "SCALAR"
+        }
+    ],
+    "bufferViews": [
+        {
+            "buffer": 0,
+            "byteOffset": 0,
+            "byteLength": 7488,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 7488,
+            "byteLength": 7488,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 14976,
+            "byteLength": 4992,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 19968,
+            "byteLength": 2736,
+            "target": 34963
+        }
+    ],
+    "buffers": [
+        {
+            "byteLength": 22704,
+            "uri": "rock_4.bin"
+        }
+    ]
+}

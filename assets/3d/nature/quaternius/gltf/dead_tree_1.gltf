@@ -1,0 +1,111 @@
+{
+    "asset": {
+        "generator": "Quaternius Nature Pack splitter",
+        "version": "2.0"
+    },
+    "scene": 0,
+    "scenes": [
+        {
+            "name": "Scene",
+            "nodes": [
+                0
+            ]
+        }
+    ],
+    "nodes": [
+        {
+            "mesh": 0,
+            "name": "DeadTree_1"
+        }
+    ],
+    "materials": [
+        {
+            "doubleSided": true,
+            "name": "NormalTree_Bark"
+        }
+    ],
+    "meshes": [
+        {
+            "name": "DeadTree_1",
+            "primitives": [
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 3,
+                    "material": 0
+                }
+            ]
+        }
+    ],
+    "accessors": [
+        {
+            "componentType": 5126,
+            "count": 2905,
+            "type": "VEC3",
+            "min": [
+                -1.6520121097564697,
+                -0.009869025088846684,
+                -0.676365852355957
+            ],
+            "max": [
+                1.4404239654541016,
+                6.185760498046875,
+                0.6190109848976135
+            ],
+            "bufferView": 0
+        },
+        {
+            "componentType": 5126,
+            "count": 2905,
+            "type": "VEC3",
+            "bufferView": 1
+        },
+        {
+            "componentType": 5126,
+            "count": 2905,
+            "type": "VEC2",
+            "bufferView": 2
+        },
+        {
+            "bufferView": 3,
+            "componentType": 5123,
+            "count": 14376,
+            "type": "SCALAR"
+        }
+    ],
+    "bufferViews": [
+        {
+            "buffer": 0,
+            "byteOffset": 0,
+            "byteLength": 34860,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 34860,
+            "byteLength": 34860,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 69720,
+            "byteLength": 23240,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 92960,
+            "byteLength": 28752,
+            "target": 34963
+        }
+    ],
+    "buffers": [
+        {
+            "byteLength": 121712,
+            "uri": "dead_tree_1.bin"
+        }
+    ]
+}

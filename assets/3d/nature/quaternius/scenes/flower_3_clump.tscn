@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://dhtrtkt8ijgoi" path="res://assets/3d/nature/quaternius/gltf/flower_3_clump.gltf" id="1_model"]
+
+[node name="Flower3Clump" instance=ExtResource("1_model")]

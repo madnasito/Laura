@@ -1,0 +1,111 @@
+{
+    "asset": {
+        "generator": "Quaternius Nature Pack splitter",
+        "version": "2.0"
+    },
+    "scene": 0,
+    "scenes": [
+        {
+            "name": "Scene",
+            "nodes": [
+                0
+            ]
+        }
+    ],
+    "nodes": [
+        {
+            "mesh": 0,
+            "name": "DeadTree_7"
+        }
+    ],
+    "materials": [
+        {
+            "doubleSided": true,
+            "name": "MapleTree_Bark"
+        }
+    ],
+    "meshes": [
+        {
+            "name": "DeadTree_7",
+            "primitives": [
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 3,
+                    "material": 0
+                }
+            ]
+        }
+    ],
+    "accessors": [
+        {
+            "componentType": 5126,
+            "count": 2122,
+            "type": "VEC3",
+            "min": [
+                -4.147556304931641,
+                0.0006933771073818207,
+                -2.870760679244995
+            ],
+            "max": [
+                1.9898109436035156,
+                6.314578056335449,
+                2.1632957458496094
+            ],
+            "bufferView": 0
+        },
+        {
+            "componentType": 5126,
+            "count": 2122,
+            "type": "VEC3",
+            "bufferView": 1
+        },
+        {
+            "componentType": 5126,
+            "count": 2122,
+            "type": "VEC2",
+            "bufferView": 2
+        },
+        {
+            "bufferView": 3,
+            "componentType": 5123,
+            "count": 10512,
+            "type": "SCALAR"
+        }
+    ],
+    "bufferViews": [
+        {
+            "buffer": 0,
+            "byteOffset": 0,
+            "byteLength": 25464,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 25464,
+            "byteLength": 25464,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 50928,
+            "byteLength": 16976,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 67904,
+            "byteLength": 21024,
+            "target": 34963
+        }
+    ],
+    "buffers": [
+        {
+            "byteLength": 88928,
+            "uri": "dead_tree_7.bin"
+        }
+    ]
+}

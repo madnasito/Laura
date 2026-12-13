@@ -1,0 +1,221 @@
+{
+    "asset": {
+        "generator": "Quaternius Nature Pack splitter",
+        "version": "2.0"
+    },
+    "scene": 0,
+    "scenes": [
+        {
+            "name": "Scene",
+            "nodes": [
+                0
+            ]
+        }
+    ],
+    "nodes": [
+        {
+            "mesh": 0,
+            "name": "PalmTree_3"
+        }
+    ],
+    "materials": [
+        {
+            "doubleSided": true,
+            "name": "PalmTree_Trunk"
+        },
+        {
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "extensions": {
+                "KHR_materials_specular": {
+                    "specularFactor": 0
+                },
+                "KHR_materials_ior": {
+                    "ior": 1.4500000476837158
+                }
+            },
+            "name": "PalmTree_Leaves",
+            "pbrMetallicRoughness": {
+                "baseColorTexture": {
+                    "index": 0
+                },
+                "metallicFactor": 0,
+                "roughnessFactor": 0
+            }
+        }
+    ],
+    "meshes": [
+        {
+            "name": "PalmTree_3",
+            "primitives": [
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 3,
+                    "material": 0
+                },
+                {
+                    "attributes": {
+                        "POSITION": 4,
+                        "NORMAL": 5,
+                        "TEXCOORD_0": 6
+                    },
+                    "indices": 7,
+                    "material": 1
+                }
+            ]
+        }
+    ],
+    "accessors": [
+        {
+            "componentType": 5126,
+            "count": 98,
+            "type": "VEC3",
+            "min": [
+                -0.25744321942329407,
+                -0.03743772953748703,
+                -0.3180404603481293
+            ],
+            "max": [
+                0.18696677684783936,
+                2.9023377895355225,
+                0.18195201456546783
+            ],
+            "bufferView": 0
+        },
+        {
+            "componentType": 5126,
+            "count": 98,
+            "type": "VEC3",
+            "bufferView": 1
+        },
+        {
+            "componentType": 5126,
+            "count": 98,
+            "type": "VEC2",
+            "bufferView": 2
+        },
+        {
+            "bufferView": 3,
+            "componentType": 5123,
+            "count": 456,
+            "type": "SCALAR"
+        },
+        {
+            "componentType": 5126,
+            "count": 176,
+            "type": "VEC3",
+            "min": [
+                -2.482754707336426,
+                2.196486711502075,
+                -1.9688334465026855
+            ],
+            "max": [
+                1.9901334047317505,
+                4.628427028656006,
+                2.2533249855041504
+            ],
+            "bufferView": 4
+        },
+        {
+            "componentType": 5126,
+            "count": 176,
+            "type": "VEC3",
+            "bufferView": 5
+        },
+        {
+            "componentType": 5126,
+            "count": 176,
+            "type": "VEC2",
+            "bufferView": 6
+        },
+        {
+            "bufferView": 7,
+            "componentType": 5123,
+            "count": 576,
+            "type": "SCALAR"
+        }
+    ],
+    "bufferViews": [
+        {
+            "buffer": 0,
+            "byteOffset": 0,
+            "byteLength": 1176,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 1176,
+            "byteLength": 1176,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 2352,
+            "byteLength": 784,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 3136,
+            "byteLength": 912,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 4048,
+            "byteLength": 2112,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 6160,
+            "byteLength": 2112,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 8272,
+            "byteLength": 1408,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 9680,
+            "byteLength": 1152,
+            "target": 34963
+        }
+    ],
+    "buffers": [
+        {
+            "byteLength": 10832,
+            "uri": "palm_tree_3.bin"
+        }
+    ],
+    "extensionsUsed": [
+        "KHR_materials_ior",
+        "KHR_materials_specular"
+    ],
+    "textures": [
+        {
+            "source": 0,
+            "sampler": 0
+        }
+    ],
+    "images": [
+        {
+            "mimeType": "image/png",
+            "name": "PalmTree_Leaves",
+            "uri": "Quaternius%20Nature%20Pack_PalmTree_Leaves.png"
+        }
+    ],
+    "samplers": [
+        {
+            "magFilter": 9729,
+            "minFilter": 9987
+        }
+    ]
+}

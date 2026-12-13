@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ci55hf13nstvj"]
 
-[ext_resource type="PackedScene" uid="uid://cswnpibhxhxit" path="res://assets/3d/objects/bow_withString.gltf" id="1_sye6b"]
+[ext_resource type="PackedScene" uid="uid://cswnpibhxhxit" path="res://assets/3d/weapons/bow_withString.gltf" id="1_sye6b"]
 
 [node name="Bow" type="Node3D" unique_id=349607192]
 

@@ -1,0 +1,221 @@
+{
+    "asset": {
+        "generator": "Quaternius Nature Pack splitter",
+        "version": "2.0"
+    },
+    "scene": 0,
+    "scenes": [
+        {
+            "name": "Scene",
+            "nodes": [
+                0
+            ]
+        }
+    ],
+    "nodes": [
+        {
+            "mesh": 0,
+            "name": "PineTree_5"
+        }
+    ],
+    "materials": [
+        {
+            "doubleSided": true,
+            "name": "PineTree_Bark"
+        },
+        {
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "extensions": {
+                "KHR_materials_specular": {
+                    "specularFactor": 0
+                },
+                "KHR_materials_ior": {
+                    "ior": 1.4500000476837158
+                }
+            },
+            "name": "PineTree_Leaves",
+            "pbrMetallicRoughness": {
+                "baseColorTexture": {
+                    "index": 0
+                },
+                "metallicFactor": 0,
+                "roughnessFactor": 0
+            }
+        }
+    ],
+    "meshes": [
+        {
+            "name": "PineTree_5",
+            "primitives": [
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 3,
+                    "material": 0
+                },
+                {
+                    "attributes": {
+                        "POSITION": 4,
+                        "NORMAL": 5,
+                        "TEXCOORD_0": 6
+                    },
+                    "indices": 7,
+                    "material": 1
+                }
+            ]
+        }
+    ],
+    "accessors": [
+        {
+            "componentType": 5126,
+            "count": 91,
+            "type": "VEC3",
+            "min": [
+                -0.10255401581525803,
+                -0.0004676331300288439,
+                -0.10265850275754929
+            ],
+            "max": [
+                0.1498299539089203,
+                4.30079460144043,
+                0.10265862941741943
+            ],
+            "bufferView": 0
+        },
+        {
+            "componentType": 5126,
+            "count": 91,
+            "type": "VEC3",
+            "bufferView": 1
+        },
+        {
+            "componentType": 5126,
+            "count": 91,
+            "type": "VEC2",
+            "bufferView": 2
+        },
+        {
+            "bufferView": 3,
+            "componentType": 5123,
+            "count": 408,
+            "type": "SCALAR"
+        },
+        {
+            "componentType": 5126,
+            "count": 609,
+            "type": "VEC3",
+            "min": [
+                -1.586240530014038,
+                0.7641192674636841,
+                -1.7154196500778198
+            ],
+            "max": [
+                1.7218400239944458,
+                4.289490222930908,
+                1.5706144571304321
+            ],
+            "bufferView": 4
+        },
+        {
+            "componentType": 5126,
+            "count": 609,
+            "type": "VEC3",
+            "bufferView": 5
+        },
+        {
+            "componentType": 5126,
+            "count": 609,
+            "type": "VEC2",
+            "bufferView": 6
+        },
+        {
+            "bufferView": 7,
+            "componentType": 5123,
+            "count": 2106,
+            "type": "SCALAR"
+        }
+    ],
+    "bufferViews": [
+        {
+            "buffer": 0,
+            "byteOffset": 0,
+            "byteLength": 1092,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 1092,
+            "byteLength": 1092,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 2184,
+            "byteLength": 728,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 2912,
+            "byteLength": 816,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 3728,
+            "byteLength": 7308,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 11036,
+            "byteLength": 7308,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 18344,
+            "byteLength": 4872,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 23216,
+            "byteLength": 4212,
+            "target": 34963
+        }
+    ],
+    "buffers": [
+        {
+            "byteLength": 27428,
+            "uri": "pine_tree_5.bin"
+        }
+    ],
+    "extensionsUsed": [
+        "KHR_materials_ior",
+        "KHR_materials_specular"
+    ],
+    "textures": [
+        {
+            "source": 0,
+            "sampler": 0
+        }
+    ],
+    "images": [
+        {
+            "mimeType": "image/png",
+            "name": "PineTree_Leaves",
+            "uri": "Quaternius%20Nature%20Pack_PineTree_Leaves.png"
+        }
+    ],
+    "samplers": [
+        {
+            "magFilter": 9729,
+            "minFilter": 9987
+        }
+    ]
+}

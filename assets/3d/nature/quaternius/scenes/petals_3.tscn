@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://bub0d6w76dcx6" path="res://assets/3d/nature/quaternius/gltf/petals_3.gltf" id="1_model"]
+
+[node name="Petals3" instance=ExtResource("1_model")]

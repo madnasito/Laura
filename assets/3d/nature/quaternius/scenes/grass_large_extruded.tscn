@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://tth6s60exg5k" path="res://assets/3d/nature/quaternius/gltf/grass_large_extruded.gltf" id="1_model"]
+
+[node name="GrassLargeExtruded" instance=ExtResource("1_model")]

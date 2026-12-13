@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://ba22esu76k8sk" path="res://assets/3d/nature/quaternius/gltf/pine_tree_4.gltf" id="1_model"]
+
+[node name="PineTree4" instance=ExtResource("1_model")]

@@ -1,0 +1,150 @@
+{
+    "asset": {
+        "generator": "Quaternius Nature Pack splitter",
+        "version": "2.0"
+    },
+    "scene": 0,
+    "scenes": [
+        {
+            "name": "Scene",
+            "nodes": [
+                0
+            ]
+        }
+    ],
+    "nodes": [
+        {
+            "mesh": 0,
+            "name": "Plant_Flowers"
+        }
+    ],
+    "materials": [
+        {
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "extensions": {
+                "KHR_materials_specular": {
+                    "specularFactor": 0
+                },
+                "KHR_materials_ior": {
+                    "ior": 1.4500000476837158
+                }
+            },
+            "name": "Flowers",
+            "pbrMetallicRoughness": {
+                "baseColorTexture": {
+                    "index": 0
+                },
+                "metallicFactor": 0,
+                "roughnessFactor": 0
+            }
+        }
+    ],
+    "meshes": [
+        {
+            "name": "Plant_Flowers",
+            "primitives": [
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 3,
+                    "material": 0
+                }
+            ]
+        }
+    ],
+    "accessors": [
+        {
+            "componentType": 5126,
+            "count": 259,
+            "type": "VEC3",
+            "min": [
+                -0.745380699634552,
+                -0.11616316312241413,
+                -0.6931301567052368
+            ],
+            "max": [
+                0.7391819953918457,
+                1.0652873732820338,
+                0.8400187924607593
+            ],
+            "bufferView": 0
+        },
+        {
+            "componentType": 5126,
+            "count": 259,
+            "type": "VEC3",
+            "bufferView": 1
+        },
+        {
+            "componentType": 5126,
+            "count": 259,
+            "type": "VEC2",
+            "bufferView": 2
+        },
+        {
+            "bufferView": 3,
+            "componentType": 5123,
+            "count": 990,
+            "type": "SCALAR"
+        }
+    ],
+    "bufferViews": [
+        {
+            "buffer": 0,
+            "byteOffset": 0,
+            "byteLength": 3108,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 3108,
+            "byteLength": 3108,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 6216,
+            "byteLength": 2072,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 8288,
+            "byteLength": 1980,
+            "target": 34963
+        }
+    ],
+    "buffers": [
+        {
+            "byteLength": 10268,
+            "uri": "plant_flowers.bin"
+        }
+    ],
+    "extensionsUsed": [
+        "KHR_materials_ior",
+        "KHR_materials_specular"
+    ],
+    "textures": [
+        {
+            "source": 0,
+            "sampler": 0
+        }
+    ],
+    "images": [
+        {
+            "mimeType": "image/png",
+            "name": "Flowers",
+            "uri": "Quaternius%20Nature%20Pack_Flowers.png"
+        }
+    ],
+    "samplers": [
+        {
+            "magFilter": 9729,
+            "minFilter": 9987
+        }
+    ]
+}

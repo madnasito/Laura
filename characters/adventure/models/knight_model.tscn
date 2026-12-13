@@ -62,7 +62,7 @@
 [ext_resource type="Animation" uid="uid://be4nk0pf50h" path="res://assets/3d/characters/adventurers/animations/Rig_Medium/movement_basic/walking_c.res" id="60_l6qur"]
 [ext_resource type="Script" uid="uid://x62badpb66iu" path="res://characters/adventure/scripts/character_animator.gd" id="61_2tvbb"]
 [ext_resource type="Script" uid="uid://bn3ee3q6rkyfs" path="res://weapons/scripts/weapon_holder.gd" id="62_q2t15"]
-[ext_resource type="PackedScene" uid="uid://dd3e673mx1fyl" path="res://assets/3d/objects/sword_2handed_color.gltf" id="63_bonn8"]
+[ext_resource type="PackedScene" uid="uid://dd3e673mx1fyl" path="res://assets/3d/weapons/sword_2handed_color.gltf" id="63_bonn8"]
 [ext_resource type="Resource" uid="uid://h7tcrdo47owc" path="res://weapons/data/sword_1h_data.tres" id="64_7j6x2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ctjh"]
@@ -824,6 +824,7 @@ blend_point_2/name = &"movement_advanced_dodge_backward"
 blend_point_3/node = SubResource("AnimationNodeAnimation_3cisc")
 blend_point_3/pos = Vector2(1, 0)
 blend_point_3/name = &"movement_advanced_dodge_right"
+triangles = PackedInt32Array(0, 1, 2, 0, 2, 3)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gv4sl"]
 animation = &"general/idle_b"
@@ -862,6 +863,7 @@ blend_point_4/name = &"movement_basic_walking_c"
 blend_point_5/node = SubResource("AnimationNodeAnimation_doqlv")
 blend_point_5/pos = Vector2(0, 1)
 blend_point_5/name = &"movement_basic_running_b"
+triangles = PackedInt32Array(0, 1, 2, 0, 1, 3, 0, 3, 4, 0, 2, 4, 2, 4, 5, 3, 4, 5)
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kt1ep"]
 advance_mode = 2
@@ -1267,25 +1269,48 @@ node_connections = [&"output", 0, &"Main"]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
 [node name="Skeleton3D" parent="Rig_Medium" parent_id_path=PackedInt32Array(563450643) index="0" unique_id=743004761]
+bones/0/skin_scale = Vector3(1, 1, 1)
 bones/1/position = Vector3(0, 0.50566393, 0)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
+bones/3/skin_scale = Vector3(1, 1, 1)
 bones/4/rotation = Quaternion(-0.66496044, -0.3426384, -0.3717755, 0.5497359)
+bones/4/skin_scale = Vector3(1, 1, 1)
 bones/5/rotation = Quaternion(1.2911908e-08, -5.1332766e-08, -0.56506604, 0.8250457)
+bones/5/skin_scale = Vector3(1, 1, 1)
+bones/6/skin_scale = Vector3(1, 1, 1)
 bones/7/rotation = Quaternion(-0.09032972, 0.047568694, 0.49032792, 0.8655382)
+bones/7/skin_scale = Vector3(1, 1, 1)
 bones/8/rotation = Quaternion(-3.58774e-09, 6.9489703e-09, -0.7071068, 0.7071067)
+bones/8/skin_scale = Vector3(1, 1, 1)
 bones/9/rotation = Quaternion(-0.6488732, 0.37176114, 0.39684537, 0.53223205)
+bones/9/skin_scale = Vector3(1, 1, 1)
 bones/10/rotation = Quaternion(1.9005892e-08, 5.837329e-08, 0.5037367, 0.8638574)
+bones/10/skin_scale = Vector3(1, 1, 1)
+bones/11/skin_scale = Vector3(1, 1, 1)
 bones/12/rotation = Quaternion(-0.019008981, -0.092694566, -0.4567224, 0.8845626)
+bones/12/skin_scale = Vector3(1, 1, 1)
 bones/13/rotation = Quaternion(-9.535865e-10, -4.3147668e-09, 0.7071068, 0.7071067)
+bones/13/skin_scale = Vector3(1, 1, 1)
+bones/14/skin_scale = Vector3(1, 1, 1)
 bones/15/position = Vector3(-0.17094505, 0.11358726, 1.3923275e-08)
 bones/15/rotation = Quaternion(0.90056896, -0.02885506, -0.04152075, 0.43176284)
+bones/15/skin_scale = Vector3(1, 1, 1)
 bones/16/rotation = Quaternion(0.8142697, -4.171492e-08, 5.675865e-07, 0.5804867)
+bones/16/skin_scale = Vector3(1, 1, 1)
 bones/17/rotation = Quaternion(-0.593811, 0.050659798, -0.04441551, 0.8017789)
+bones/17/skin_scale = Vector3(1, 1, 1)
 bones/18/rotation = Quaternion(6.790784e-05, 0.92017806, -0.39150006, -1.5292379e-05)
+bones/18/skin_scale = Vector3(1, 1, 1)
 bones/19/position = Vector3(0.17094505, 0.11358726, 1.3923275e-08)
 bones/19/rotation = Quaternion(0.95066243, 0.023711681, 0.025923882, 0.3082317)
+bones/19/skin_scale = Vector3(1, 1, 1)
 bones/20/rotation = Quaternion(0.60879123, 5.1442058e-08, -4.2241257e-07, 0.79333043)
+bones/20/skin_scale = Vector3(1, 1, 1)
 bones/21/rotation = Quaternion(-0.36361778, -0.047520626, 0.017646855, 0.93016803)
+bones/21/skin_scale = Vector3(1, 1, 1)
 bones/22/rotation = Quaternion(2.6600152e-05, 0.9204544, -0.39085022, -5.9030026e-06)
+bones/22/skin_scale = Vector3(1, 1, 1)
 
 [node name="Knight_Helmet" parent="Rig_Medium/Skeleton3D" index="5" unique_id=1683002621]
 material_override = ExtResource("2_2tvbb")
@@ -1295,14 +1320,12 @@ mesh = SubResource("ArrayMesh_d7jje")
 material_override = ExtResource("2_2tvbb")
 
 [node name="BoneAttachmentRightHand" type="BoneAttachment3D" parent="Rig_Medium/Skeleton3D" index="9" unique_id=1273149666]
-transform = Transform3D(-0.93047625, -0.34020424, -0.1359153, -0.103064574, -0.1129265, 0.988243, -0.35155353, 0.93354535, 0.07001239, -0.78226596, 1.0930083, 0.06287182)
 bone_name = "handslot.r"
 bone_idx = 13
 use_external_skeleton = true
 external_skeleton = NodePath("..")
 
 [node name="BoneAttachmentLeftHand" type="BoneAttachment3D" parent="Rig_Medium/Skeleton3D" index="10" unique_id=1887141810]
-transform = Transform3D(-0.89339954, 0.35017005, 0.28145412, 0.2620615, -0.10266552, 0.9595742, 0.36491042, 0.93104184, -4.50157e-05, 0.74966043, 1.0820565, 0.060365655)
 bone_name = "handslot.l"
 bone_idx = 8
 use_external_skeleton = true
@@ -1319,8 +1342,11 @@ tree_root = SubResource("AnimationNodeBlendTree_bonn8")
 anim_player = NodePath("../AnimationPlayer")
 parameters/Main/attack/TimeScale/scale = 1.0
 parameters/Main/focused/dodge/blend_position = Vector2(0.007490635, 0.9908676)
+parameters/Main/focused/dodge/observer = null
 parameters/Main/focused/movement/blend_position = Vector2(-0.0028011203, -0.0045661926)
+parameters/Main/focused/movement/observer = null
 parameters/Main/movement/movement/blend_position = -0.009442031
+parameters/Main/movement/movement/observer = null
 script = ExtResource("61_2tvbb")
 
 [node name="WeaponHolder" type="Node3D" parent="." index="3" unique_id=1926013020 node_paths=PackedStringArray("hand_slot")]

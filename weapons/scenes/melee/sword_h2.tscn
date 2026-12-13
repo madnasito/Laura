@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://celiaqd2lh4xr"]
 
-[ext_resource type="PackedScene" uid="uid://dd3e673mx1fyl" path="res://assets/3d/objects/sword_2handed_color.gltf" id="1_xf67m"]
+[ext_resource type="PackedScene" uid="uid://dd3e673mx1fyl" path="res://assets/3d/weapons/sword_2handed_color.gltf" id="1_xf67m"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0vk1x"]
 size = Vector3(0.32739258, 1.1225586, 0.12780762)

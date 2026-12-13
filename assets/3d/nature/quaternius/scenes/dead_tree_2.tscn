@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://37npk2xs3cq5" path="res://assets/3d/nature/quaternius/gltf/dead_tree_2.gltf" id="1_model"]
+
+[node name="DeadTree2" instance=ExtResource("1_model")]

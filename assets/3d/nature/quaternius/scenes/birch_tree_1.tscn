@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dkw8g61lrp18t"]
+
+[ext_resource type="PackedScene" uid="uid://xl8bfaudtgph" path="res://assets/3d/nature/quaternius/gltf/birch_tree_1.gltf" id="1_model"]
+
+[node name="BirchTree1" unique_id=1202733991 instance=ExtResource("1_model")]
