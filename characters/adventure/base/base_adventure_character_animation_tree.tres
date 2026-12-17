@@ -114,6 +114,7 @@ blend_point_2/name = &"movement_advanced_dodge_backward"
 blend_point_3/node = SubResource("AnimationNodeAnimation_3cisc")
 blend_point_3/pos = Vector2(1, 0)
 blend_point_3/name = &"movement_advanced_dodge_right"
+triangles = PackedInt32Array(0, 1, 2, 0, 2, 3)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gv4sl"]
 animation = &"general/idle_b"
@@ -152,6 +153,7 @@ blend_point_4/name = &"movement_basic_walking_c"
 blend_point_5/node = SubResource("AnimationNodeAnimation_doqlv")
 blend_point_5/pos = Vector2(0, 1)
 blend_point_5/name = &"movement_basic_running_b"
+triangles = PackedInt32Array(0, 1, 2, 0, 1, 3, 0, 3, 4, 0, 2, 4, 2, 4, 5, 3, 4, 5)
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kt1ep"]
 advance_mode = 2
