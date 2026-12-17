@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b6l8vos82idfo"]
 
-[ext_resource type="PackedScene" uid="uid://disiwn4rwwkt5" path="res://assets/3d/characters/adventurers/Mage.glb" id="1_46y6g"]
+[ext_resource type="PackedScene" uid="uid://disiwn4rwwkt5" path="res://assets/3d/characters/adventurers/models/Mage.glb" id="1_46y6g"]
 [ext_resource type="Animation" uid="uid://dfujvu07dgdbt" path="res://assets/3d/characters/adventurers/animations/Rig_Medium/general/death_a.res" id="2_3jfc5"]
 [ext_resource type="Animation" uid="uid://dlvqmcx34u1eu" path="res://assets/3d/characters/adventurers/animations/Rig_Medium/general/death_a_pose.res" id="3_rn0nv"]
 [ext_resource type="Animation" uid="uid://dgwxvy4t255s6" path="res://assets/3d/characters/adventurers/animations/Rig_Medium/general/death_b.res" id="4_5fb1x"]
