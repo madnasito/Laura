@@ -8,7 +8,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not animator:
 		return
 	
-	if event.is_action_pressed("attack_primary"):
+	if event.is_action_pressed("select"):
 		animator.request_attack()
 	
 	if event.is_action_pressed("block"):

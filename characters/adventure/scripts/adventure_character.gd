@@ -10,11 +10,17 @@ extends CharacterBody3D
 @export_range(0.0, 1.0) var mouse_sensitivity := 0.25
 
 @export_group("movement")
-@export var move_speed :=8.0
-@export var acceleration :=20.0
-@export var rotation_speed :=12.0
-@export var jump_impulse := 12.0
-@export_range(0.0, 1.0) var air_control := 0.5 # Adjustable in the Inspector!
+@export var move_speed := 8.0
+@export var acceleration := 38.0
+@export var deceleration := 45.0
+@export var rotation_speed := 16.0
+@export var jump_impulse := 15.0
+@export var gravity := 45.0
+@export var fall_gravity_multiplier := 1.6
+@export_range(0.0, 1.0) var jump_cut_multiplier := 0.45
+@export_range(0.0, 1.0) var air_control := 0.65 # Air steering acceleration multiplier
+@export var coyote_time := 0.12
+@export var jump_buffer_time := 0.12
 
 @onready var _camera_pivot: SpringArm3D = %CameraPivot
 @onready var _camera:Camera3D = %Camera3D
@@ -22,7 +28,8 @@ extends CharacterBody3D
 
 var _camera_input_direction := Vector2.ZERO
 var _last_movement_direction := Vector3.BACK
-var _gravity := -30.0
+var _coyote_timer := 0.0
+var _jump_buffer_timer := 0.0
 
 func _ready() -> void:
 	if animator:
@@ -53,9 +60,19 @@ func _handle_movement(delta: float) -> void:
 	
 	_camera_input_direction = Vector2.ZERO
 	
+	var grounded := is_on_floor()
+	if grounded:
+		_coyote_timer = coyote_time
+	else:
+		_coyote_timer = maxf(_coyote_timer - delta, 0.0)
+	
+	if Input.is_action_just_pressed("jump"):
+		_jump_buffer_timer = jump_buffer_time
+	else:
+		_jump_buffer_timer = maxf(_jump_buffer_timer - delta, 0.0)
+	
 	var raw_input := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-		
-
+	
 	var forward := _camera.global_basis.z
 	var right := _camera.global_basis.x
 	
@@ -68,20 +85,28 @@ func _handle_movement(delta: float) -> void:
 	
 	var y_velocity := velocity.y
 	velocity.y = 0.0
-	velocity = velocity.move_toward(move_direction * target_speed, acceleration * delta)	
-	velocity.y = y_velocity + _gravity * delta
+	var base_accel := acceleration if move_direction.length_squared() > 0.0 else deceleration
+	var effective_accel := base_accel if grounded else acceleration * air_control
+	velocity = velocity.move_toward(move_direction * target_speed, effective_accel * delta)
 	
-	var is_starting_jump := Input.is_action_just_pressed("jump") and is_on_floor()
+	var active_gravity := -gravity * (fall_gravity_multiplier if y_velocity < 0.0 else 1.0)
+	velocity.y = y_velocity + active_gravity * delta
 	
-	if is_starting_jump:
-		velocity.y += jump_impulse
+	if Input.is_action_just_released("jump") and velocity.y > 0.0:
+		velocity.y *= jump_cut_multiplier
+	
+	if _jump_buffer_timer > 0.0 and _coyote_timer > 0.0:
+		_jump_buffer_timer = 0.0
+		_coyote_timer = 0.0
+		velocity.y = jump_impulse
 		if animator:
-			animator.is_jumping = true # Trigger immediately!
+			animator.notify_jump()
 	
 	move_and_slide()
 	
-	if speed_factor > 0.0:
+	var can_turn := (speed_factor > 0.0) or (animator != null and animator.can_turn)
+	if can_turn:
 		if move_direction.length() > 0.2:
 			_last_movement_direction = move_direction
 		var target_angle := Vector3.BACK.signed_angle_to(_last_movement_direction, Vector3.UP)
-		$Model.global_rotation.y = lerp_angle($Model.rotation.y, target_angle, rotation_speed * delta)
+		$Model.global_rotation.y = lerp_angle($Model.global_rotation.y, target_angle, rotation_speed * delta)

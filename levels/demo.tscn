@@ -4,45 +4,19 @@
 [ext_resource type="PackedScene" uid="uid://ju1rt6u5m4st" path="res://characters/adventure/knight/knight.tscn" id="2_k4nkg"]
 [ext_resource type="PackedScene" uid="uid://7uixvqvlw4k4" path="res://weapons/scenes/melee/sword_h1.tscn" id="3_6mm5n"]
 
-[sub_resource type="Gradient" id="Gradient_6mm5n"]
-offsets = PackedFloat32Array(0.2, 1)
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_rip3i"]
-noise_type = 2
-frequency = 0.03
-cellular_jitter = 3.0
-cellular_return_type = 0
-domain_warp_enabled = true
-domain_warp_type = 1
-domain_warp_amplitude = 50.0
-domain_warp_fractal_type = 2
-domain_warp_fractal_lacunarity = 1.5
-domain_warp_fractal_gain = 1.0
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_830l2"]
-noise = SubResource("FastNoiseLite_rip3i")
-color_ramp = SubResource("Gradient_6mm5n")
-seamless = true
-
 [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_830l2"]
 _shader_parameters = {
 &"bias_distance": null,
 &"blend_sharpness": null,
 &"depth_blur": null,
-&"enable_macro_variation": null,
-&"enable_projection": null,
+&"distant_normal_scale": null,
 &"flat_terrain_normals": null,
-&"macro_variation1": null,
-&"macro_variation2": null,
-&"macro_variation_slope": null,
+&"general_uniforms": null,
+&"ground_level": null,
 &"mipmap_bias": null,
-&"noise1_angle": null,
-&"noise1_offset": null,
-&"noise1_scale": null,
-&"noise2_scale": null,
-&"noise_texture": SubResource("NoiseTexture2D_830l2"),
-&"projection_threshold": null
+&"mipmaps": null,
+&"private": null,
+&"region_blend": null
 }
 show_checkered = true
 
@@ -59,6 +33,7 @@ distance_fade_max_distance = 96.0
 [sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_j4ado"]
 generated_type = 1
 height_offset = 0.5
+density = 10.0
 material_override = SubResource("StandardMaterial3D_fo4i1")
 last_lod = 0
 last_shadow_lod = 0
@@ -78,6 +53,7 @@ material = SubResource("Terrain3DMaterial_830l2")
 assets = SubResource("Terrain3DAssets_qr8kk")
 collision_layer = 2
 collision_mask = 3
+displacement_sharpness = 0.5
 show_checkered = true
 top_level = true
 metadata/_edit_lock_ = true
@@ -85,37 +61,33 @@ metadata/_edit_lock_ = true
 [node name="Knight" parent="." index="3" unique_id=2115637089 instance=ExtResource("2_k4nkg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2021565, 0, -4.2009525)
 
-[node name="Skeleton3D" parent="Knight/Model/Rig_Medium" parent_id_path=PackedInt32Array(2115637089, 58326331, 563450643) index="0" unique_id=743004761]
-bones/1/position = Vector3(0, 0.3868089, 0)
-bones/1/rotation = Quaternion(0.0027013426, 0.04112128, 0.000116695686, 0.9991506)
-bones/2/rotation = Quaternion(0.005471619, 1.2875081e-05, 0.0010455662, 0.99998456)
-bones/3/rotation = Quaternion(-0.0004650358, -3.0666956e-06, -0.0016599318, 0.99999857)
-bones/4/rotation = Quaternion(-0.53400147, -0.104451455, -0.7653273, 0.34381187)
-bones/5/rotation = Quaternion(2.100673e-08, -5.5191762e-08, -0.37002483, 0.9290219)
-bones/7/rotation = Quaternion(-0.22105998, -0.34307113, 0.16601485, 0.8977047)
-bones/8/rotation = Quaternion(0.0060195616, -0.0024953142, -0.7016168, 0.71252465)
-bones/9/rotation = Quaternion(-0.5600801, 0.037097152, 0.7296137, 0.3906377)
-bones/10/rotation = Quaternion(-5.899202e-09, 3.9864496e-08, 0.39486173, 0.91874063)
-bones/12/rotation = Quaternion(-0.21249142, 0.37707728, -0.12989849, 0.8920687)
-bones/13/rotation = Quaternion(0.0063100313, 0.0013131335, 0.7016163, 0.7125259)
-bones/14/rotation = Quaternion(-0.014911697, -0.029859118, -0.00083020027, 0.99944264)
-bones/15/position = Vector3(-0.17094508, 0.11361459, 0.00017945873)
-bones/15/rotation = Quaternion(0.99375385, -0.02990191, 0.028867764, 0.103565544)
-bones/16/rotation = Quaternion(0.3482888, -6.125971e-08, 2.4190817e-07, 0.9373873)
-bones/17/rotation = Quaternion(-0.5706475, 0.1087376, -0.012761202, 0.8138642)
-bones/18/rotation = Quaternion(-8.512896e-05, 0.9202182, -0.39140594, 1.933833e-05)
-bones/19/position = Vector3(0.17094508, 0.112681486, -0.00018020956)
-bones/19/rotation = Quaternion(0.99176735, 0.055372912, 0.06747348, 0.09369559)
-bones/20/rotation = Quaternion(0.30597097, 6.549126e-08, -2.1212465e-07, 0.95204085)
-bones/21/rotation = Quaternion(-0.5610677, -0.10830677, 0.042433172, 0.8195561)
-bones/22/rotation = Quaternion(-8.764166e-07, 0.9202144, -0.39141473, 2.4305473e-07)
+[node name="Skeleton3D" parent="Knight/Model/Rig_Medium" parent_id_path=PackedInt32Array(2115637089, 58326331, 1991794757) index="0" unique_id=1518438916]
+bones/1/position = Vector3(0, 0.3864363, 0)
+bones/1/rotation = Quaternion(0.0029118294, 0.04112126, 0.00012578836, 0.99915)
+bones/2/rotation = Quaternion(0.006045658, 1.9194747e-05, 0.0012822738, 0.9999809)
+bones/3/rotation = Quaternion(-0.0012391529, -4.1233807e-06, -0.0018254058, 0.9999976)
+bones/4/rotation = Quaternion(-0.53424996, -0.10433395, -0.7650697, 0.3440348)
+bones/5/rotation = Quaternion(2.11755e-08, -6.3499e-08, -0.37098342, 0.92863953)
+bones/7/rotation = Quaternion(-0.22126378, -0.3431384, 0.16623417, 0.89758825)
+bones/8/rotation = Quaternion(0.0061353324, -0.0023792142, -0.7011975, 0.7129367)
+bones/9/rotation = Quaternion(-0.559796, 0.03566584, 0.7291954, 0.39195716)
+bones/10/rotation = Quaternion(-6.2051564e-09, 5.5230466e-08, 0.395764, 0.91835225)
+bones/12/rotation = Quaternion(-0.21215439, 0.37674356, -0.12913892, 0.8924001)
+bones/13/rotation = Quaternion(0.006425107, 0.0011968625, 0.70119673, 0.71293795)
+bones/14/rotation = Quaternion(-0.015270833, -0.02985894, -0.0008496904, 0.9994371)
+bones/15/position = Vector3(-0.17094508, 0.113615386, 0.00026513886)
+bones/15/rotation = Quaternion(0.99349374, -0.030009065, 0.028807089, 0.10601871)
+bones/16/rotation = Quaternion(0.3499182, -6.25576e-08, 2.4253762e-07, 0.9367803)
+bones/17/rotation = Quaternion(-0.570785, 0.108684406, -0.013218438, 0.81376743)
+bones/18/rotation = Quaternion(-8.512906e-05, 0.9202191, -0.39140382, 1.9338111e-05)
+bones/19/position = Vector3(0.17094508, 0.11273412, -0.00026587874)
+bones/19/rotation = Quaternion(0.9917613, 0.055439383, 0.06744423, 0.09374058)
+bones/20/rotation = Quaternion(0.30669424, 6.688191e-08, -2.1066631e-07, 0.9518082)
+bones/21/rotation = Quaternion(-0.5618168, -0.10816938, 0.0428362, 0.8190399)
+bones/22/rotation = Quaternion(-8.34704e-07, 0.92021376, -0.3914165, 2.344302e-07)
 
 [node name="BoneAttachmentRightHand" parent="Knight/Model/Rig_Medium/Skeleton3D" index="9" unique_id=1273149666]
-transform = Transform3D(-0.008543993, -0.25406533, -0.9671495, -0.99995106, -0.0024275235, 0.009472621, -0.004754884, 0.9671833, -0.2540324, -0.42853928, 0.5368071, 0.07808256)
 visible = true
-
-[node name="BoneAttachmentLeftHand" parent="Knight/Model/Rig_Medium/Skeleton3D" index="10" unique_id=1887141810]
-transform = Transform3D(-0.007784423, 0.26131263, 0.96522284, 0.999956, -0.0028433485, 0.008835107, 0.005053598, 0.9652495, -0.26127934, 0.4293282, 0.5344357, 0.07856369)
 
 [node name="WeaponHolder" parent="Knight/Model" parent_id_path=PackedInt32Array(2115637089, 58326331) index="3" unique_id=1926013020]
 starting_weapon = ExtResource("3_6mm5n")

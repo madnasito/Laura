@@ -2,8 +2,14 @@
 class_name CharacterAnimator
 extends AnimationTree
 
+@export_group("Arcade Combat")
+@export_range(0.0, 1.0) var attack_move_multiplier := 0.35
+@export_range(0.0, 1.0) var block_move_multiplier := 0.45
+
 var character: CharacterBody3D
 var playback: AnimationNodeStateMachinePlayback
+var _weapon_holder: WeaponHolder
+var _prev_state: StringName = &""
 
 # character state vars
 var is_on_floor := true
@@ -27,8 +33,10 @@ var combo_step := 0
 
 func _ready() -> void:
 	playback = get("parameters/Main/playback")
+	if get_parent():
+		_weapon_holder = get_parent().find_child("WeaponHolder", false, false) as WeaponHolder
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if not character:
 		return
 	
@@ -42,32 +50,21 @@ func _physics_process(delta: float) -> void:
 	
 	# Horizontal movement
 	var horizontal_velocity := Vector2(character.velocity.x, character.velocity.z)
+	is_moving = horizontal_velocity.length() > 0.1
 	var max_speed: float = character.get("move_speed") if "move_speed" in character else 8.0
 	speed_ratio = clampf(horizontal_velocity.length() / max_speed, 0.0, 1.0)
 	set("parameters/Main/movement/movement/blend_position", speed_ratio)
 	
-	# ── AUTOMATIC COMBO RESET ──
-	# Whenever the StateMachine is in "movement", reset combo_step to 0!
-	if combo_step > 0 and playback and playback.get_current_node() == "movement":
-		combo_step = 0
-	
-	if is_jumping:
-		playback.travel('jumping')
-	
-	
-	set("parameters/Main/movement/movement/blend_position", speed_ratio)
-	
-	print('is_on_floor: ', is_on_floor)
-	print('is_jumping: ', is_jumping)
-	print('is_falling: ', is_falling)
-	print('is_moving: ', is_moving)
-	print('speed_ratio: ', speed_ratio)
-	print('vertical_speed: ', vertical_speed)
-	print('is_attacking: ', is_attacking)
-	print('is_blocking: ', is_blocking)
-	print('is_hit: ', is_hit)
-	print('is_dead: ', is_dead)
-	print('combo step: ', combo_step)
+	# ── STATE TRANSITION CLEANUP ──
+	# Reset combo only when leaving "attack" so buffered clicks on landing are preserved
+	if playback:
+		var current_state := StringName(playback.get_current_node())
+		if current_state != _prev_state:
+			if _prev_state == &"attack":
+				_deactivate_weapon_hitbox()
+				combo_step = 0
+				reset_attack()
+			_prev_state = current_state
 	
 
 var movement_multiplier: float:
@@ -75,11 +72,17 @@ var movement_multiplier: float:
 		if not playback:
 			return 1.0
 		var current = playback.get_current_node()
-		if current == "movement":
+		if current == "movement" or current == "jumping" or current == "focused":
 			return 1.0
-		elif current == "jumping" and not is_on_floor:
-			return character.air_control if (character and "air_control" in character) else 0.5
-		return 0.0 # Attacks, landing crouch, hit reactions = 0%
+		elif current == "attack":
+			return attack_move_multiplier
+		elif current == "block":
+			return block_move_multiplier
+		return 0.0 # Hit reactions, death = 0%
+
+var can_turn: bool:
+	get:
+		return not is_dead and not is_hit
 
 
 # ----- COMBAT ACTIONS -----
@@ -89,8 +92,26 @@ func set_blocking(active: bool) -> void:
 	is_blocking = active
 
 func request_attack() -> void:
+	if is_dead or is_hit or is_blocking or not is_on_floor:
+		return
 	# Increment combo step (capped at 3)
 	combo_step = mini(combo_step + 1, 3)
+	is_attacking = true
+
+func notify_jump() -> void:
+	is_jumping = true
+	is_on_floor = false
+	if character:
+		vertical_speed = character.velocity.y
+	if playback and playback.get_current_node() == "attack":
+		_deactivate_weapon_hitbox()
+		combo_step = 0
+		reset_attack()
+		playback.travel("jumping")
+
+func _deactivate_weapon_hitbox() -> void:
+	if _weapon_holder and _weapon_holder.current_weapon_instance:
+		_weapon_holder.deactivate_hitbox()
 
 func consume_combo_buffer() -> void:
 	combo_buffered = false

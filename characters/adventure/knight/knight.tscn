@@ -17,42 +17,57 @@ _data = {
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pyuko"]
 animation = &"melee/melee_1h_attack_slice_diagonal"
+use_custom_timeline = true
+timeline_length = 0.65
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 0
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_prcrc"]
 animation = &"melee/melee_1h_attack_slice_horizontal"
+use_custom_timeline = true
+timeline_length = 0.75
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 0
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dahl5"]
 animation = &"melee/melee_2h_attack_stab"
+use_custom_timeline = true
+timeline_length = 0.72
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 0
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lap0e"]
-xfade_time = 0.1
+xfade_time = 0.02
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fa6k2"]
-xfade_time = 0.1
+xfade_time = 0.05
 switch_mode = 2
 advance_mode = 2
 advance_expression = "combo_step >= 2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ktnde"]
-xfade_time = 0.1
+xfade_time = 0.05
 switch_mode = 2
 advance_mode = 2
 advance_expression = "combo_step >= 3"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_x5r23"]
-xfade_time = 0.1
+xfade_time = 0.05
 switch_mode = 2
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_k3uhc"]
-xfade_time = 0.1
+xfade_time = 0.05
 switch_mode = 2
 advance_mode = 2
 advance_expression = "combo_step < 2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0urud"]
-xfade_time = 0.15
+xfade_time = 0.05
 switch_mode = 2
 advance_mode = 2
 advance_expression = "combo_step < 3"
@@ -102,7 +117,7 @@ states/melee_melee_2h_attack_spinning/position = Vector2(467, 100)
 transitions = ["Start", "melee_init_spin", SubResource("AnimationNodeStateMachineTransition_kbkpf"), "melee_init_spin", "melee_melee_2h_attack_spinning", SubResource("AnimationNodeStateMachineTransition_bc4rl"), "melee_melee_2h_attack_spinning", "melee_end_spin", SubResource("AnimationNodeStateMachineTransition_yrajk"), "melee_end_spin", "End", SubResource("AnimationNodeStateMachineTransition_pbbql")]
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_l4pj2"]
-xfade_time = 0.2
+xfade_time = 0.02
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mpmvt"]
@@ -126,7 +141,7 @@ states/spin/position = Vector2(432, 150)
 transitions = ["Start", "basic", SubResource("AnimationNodeStateMachineTransition_l4pj2"), "basic", "End", SubResource("AnimationNodeStateMachineTransition_mpmvt"), "spin", "End", SubResource("AnimationNodeStateMachineTransition_4v82b"), "Start", "spin", SubResource("AnimationNodeStateMachineTransition_l0xs5")]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_epwai"]
-graph_offset = Vector2(-739, 132.89413)
+graph_offset = Vector2(-739, 100.6942)
 nodes/state/node = SubResource("AnimationNodeStateMachine_bonn8")
 nodes/state/position = Vector2(-180, 60)
 nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_7j6x2")
@@ -398,7 +413,7 @@ animation = &"movement_basic/jump_idle"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_stehk"]
 animation = &"movement_basic/jump_land"
 use_custom_timeline = true
-timeline_length = 0.6
+timeline_length = 0.16
 stretch_time_scale = true
 start_offset = 0.0
 loop_mode = 0
@@ -406,37 +421,47 @@ loop_mode = 0
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4d126"]
 animation = &"movement_basic/jump_start"
 use_custom_timeline = true
-timeline_length = 0.3
+timeline_length = 0.14
 stretch_time_scale = true
 start_offset = 0.0
 loop_mode = 0
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xcpnp"]
-xfade_time = 0.1
+xfade_time = 0.06
 switch_mode = 2
 advance_mode = 2
 advance_expression = "vertical_speed <= 0.0"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_x33sk"]
-xfade_time = 0.1
+xfade_time = 0.04
 switch_mode = 1
 advance_mode = 2
-advance_expression = "is_on_floor"
+advance_expression = "is_on_floor and speed_ratio <= 0.15"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_je17n"]
-xfade_time = 0.1
+xfade_time = 0.03
 advance_mode = 2
 advance_expression = "vertical_speed > 0.0"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ud8yr"]
-xfade_time = 0.1
+xfade_time = 0.05
 switch_mode = 2
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8fprf"]
-xfade_time = 0.1
+xfade_time = 0.05
 advance_mode = 2
 advance_expression = "vertical_speed <= 0.0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jstart_land"]
+xfade_time = 0.04
+advance_mode = 2
+advance_expression = "is_on_floor"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jidle_end_run"]
+xfade_time = 0.05
+advance_mode = 2
+advance_expression = "is_on_floor and speed_ratio > 0.15"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_omocn"]
 states/End/position = Vector2(912, 231)
@@ -447,7 +472,7 @@ states/movement_basic_jump_land/node = SubResource("AnimationNodeAnimation_stehk
 states/movement_basic_jump_land/position = Vector2(607, 231)
 states/movement_basic_jump_start/node = SubResource("AnimationNodeAnimation_4d126")
 states/movement_basic_jump_start/position = Vector2(312, 176)
-transitions = ["movement_basic_jump_start", "movement_basic_jump_idle", SubResource("AnimationNodeStateMachineTransition_xcpnp"), "movement_basic_jump_idle", "movement_basic_jump_land", SubResource("AnimationNodeStateMachineTransition_x33sk"), "Start", "movement_basic_jump_start", SubResource("AnimationNodeStateMachineTransition_je17n"), "movement_basic_jump_land", "End", SubResource("AnimationNodeStateMachineTransition_ud8yr"), "Start", "movement_basic_jump_idle", SubResource("AnimationNodeStateMachineTransition_8fprf")]
+transitions = ["movement_basic_jump_start", "movement_basic_jump_idle", SubResource("AnimationNodeStateMachineTransition_xcpnp"), "movement_basic_jump_idle", "movement_basic_jump_land", SubResource("AnimationNodeStateMachineTransition_x33sk"), "Start", "movement_basic_jump_start", SubResource("AnimationNodeStateMachineTransition_je17n"), "movement_basic_jump_land", "End", SubResource("AnimationNodeStateMachineTransition_ud8yr"), "Start", "movement_basic_jump_idle", SubResource("AnimationNodeStateMachineTransition_8fprf"), "movement_basic_jump_start", "movement_basic_jump_land", SubResource("AnimationNodeStateMachineTransition_jstart_land"), "movement_basic_jump_idle", "End", SubResource("AnimationNodeStateMachineTransition_jidle_end_run")]
 graph_offset = Vector2(0, 34.794968)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_q4c83"]
@@ -575,12 +600,12 @@ transitions = ["Start", "general_spawn_air", SubResource("AnimationNodeStateMach
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_l8veq"]
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_363ky"]
-xfade_time = 0.01
+xfade_time = 0.02
 advance_mode = 2
 advance_expression = "!is_on_floor"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_854xe"]
-xfade_time = 0.01
+xfade_time = 0.06
 switch_mode = 2
 advance_mode = 2
 
@@ -638,14 +663,24 @@ switch_mode = 2
 advance_expression = "is_hit"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7j6x2"]
-xfade_time = 0.1
+xfade_time = 0.06
 switch_mode = 2
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xucvn"]
-xfade_time = 0.1
+xfade_time = 0.04
 advance_mode = 2
 advance_expression = "combo_step > 0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_atk_to_jmp"]
+xfade_time = 0.04
+advance_mode = 2
+advance_expression = "!is_on_floor and vertical_speed > 0.1"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jmp_to_atk"]
+xfade_time = 0.04
+advance_mode = 2
+advance_expression = "is_on_floor and combo_step > 0"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_bw0wb"]
 allow_transition_to_self = true
@@ -669,11 +704,11 @@ states/movement/node = SubResource("AnimationNodeStateMachine_q1oh0")
 states/movement/position = Vector2(421, 100)
 states/resurrection/node = SubResource("AnimationNodeStateMachine_35211")
 states/resurrection/position = Vector2(980, 100)
-transitions = ["interactions", "hit", SubResource("AnimationNodeStateMachineTransition_l8veq"), "movement", "jumping", SubResource("AnimationNodeStateMachineTransition_363ky"), "jumping", "movement", SubResource("AnimationNodeStateMachineTransition_854xe"), "interactions", "movement", SubResource("AnimationNodeStateMachineTransition_junma"), "movement", "interactions", SubResource("AnimationNodeStateMachineTransition_0iijr"), "movement", "focused", SubResource("AnimationNodeStateMachineTransition_bmuwa"), "focused", "movement", SubResource("AnimationNodeStateMachineTransition_bcmk1"), "hit", "movement", SubResource("AnimationNodeStateMachineTransition_u4g1k"), "movement", "hit", SubResource("AnimationNodeStateMachineTransition_4t63r"), "Start", "movement", SubResource("AnimationNodeStateMachineTransition_88tbm"), "movement", "block", SubResource("AnimationNodeStateMachineTransition_epwai"), "block", "hit", SubResource("AnimationNodeStateMachineTransition_y30ik"), "block", "movement", SubResource("AnimationNodeStateMachineTransition_i2yhd"), "death", "resurrection", SubResource("AnimationNodeStateMachineTransition_84w74"), "resurrection", "movement", SubResource("AnimationNodeStateMachineTransition_u7fs6"), "hit", "death", SubResource("AnimationNodeStateMachineTransition_hbxip"), "attack", "hit", SubResource("AnimationNodeStateMachineTransition_bonn8"), "attack", "movement", SubResource("AnimationNodeStateMachineTransition_7j6x2"), "movement", "attack", SubResource("AnimationNodeStateMachineTransition_xucvn")]
-graph_offset = Vector2(64.92578, 64.845184)
+transitions = ["interactions", "hit", SubResource("AnimationNodeStateMachineTransition_l8veq"), "movement", "jumping", SubResource("AnimationNodeStateMachineTransition_363ky"), "jumping", "movement", SubResource("AnimationNodeStateMachineTransition_854xe"), "interactions", "movement", SubResource("AnimationNodeStateMachineTransition_junma"), "movement", "interactions", SubResource("AnimationNodeStateMachineTransition_0iijr"), "movement", "focused", SubResource("AnimationNodeStateMachineTransition_bmuwa"), "focused", "movement", SubResource("AnimationNodeStateMachineTransition_bcmk1"), "hit", "movement", SubResource("AnimationNodeStateMachineTransition_u4g1k"), "movement", "hit", SubResource("AnimationNodeStateMachineTransition_4t63r"), "Start", "movement", SubResource("AnimationNodeStateMachineTransition_88tbm"), "movement", "block", SubResource("AnimationNodeStateMachineTransition_epwai"), "block", "hit", SubResource("AnimationNodeStateMachineTransition_y30ik"), "block", "movement", SubResource("AnimationNodeStateMachineTransition_i2yhd"), "death", "resurrection", SubResource("AnimationNodeStateMachineTransition_84w74"), "resurrection", "movement", SubResource("AnimationNodeStateMachineTransition_u7fs6"), "hit", "death", SubResource("AnimationNodeStateMachineTransition_hbxip"), "attack", "hit", SubResource("AnimationNodeStateMachineTransition_bonn8"), "attack", "movement", SubResource("AnimationNodeStateMachineTransition_7j6x2"), "movement", "attack", SubResource("AnimationNodeStateMachineTransition_xucvn"), "attack", "jumping", SubResource("AnimationNodeStateMachineTransition_atk_to_jmp"), "jumping", "attack", SubResource("AnimationNodeStateMachineTransition_jmp_to_atk")]
+graph_offset = Vector2(64.92578, -151.24268)
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_fwrtk"]
-graph_offset = Vector2(-848.192, 27.680752)
+graph_offset = Vector2(-915.20874, 70.1087)
 nodes/Main/node = SubResource("AnimationNodeStateMachine_bw0wb")
 nodes/Main/position = Vector2(-300, 80)
 node_connections = [&"output", 0, &"Main"]
@@ -684,7 +719,32 @@ script = ExtResource("2_yayu7")
 [node name="Model" parent="." index="2" unique_id=58326331 instance=ExtResource("2_d8ef7")]
 unique_name_in_owner = true
 
-[node name="BoneAttachmentRightHand" parent="Model/Rig_Medium/Skeleton3D" parent_id_path=PackedInt32Array(58326331, 743004761) index="9" unique_id=1273149666]
+[node name="Skeleton3D" parent="Model/Rig_Medium" parent_id_path=PackedInt32Array(58326331, 1991794757) index="0" unique_id=1518438916]
+bones/1/position = Vector3(0, 0.38475767, 0)
+bones/1/rotation = Quaternion(0.0038092255, 0.04112113, 0.00016455427, 0.9991469)
+bones/2/rotation = Quaternion(0.0086547565, 4.5237473e-05, 0.0023590382, 0.99995977)
+bones/3/rotation = Quaternion(-0.004555727, -9.499504e-06, -0.0024284064, 0.9999867)
+bones/4/rotation = Quaternion(-0.53563094, -0.1045965, -0.76390606, 0.34439325)
+bones/5/rotation = Quaternion(-4.9854776e-10, -5.969646e-08, -0.37497965, 0.927033)
+bones/7/rotation = Quaternion(-0.22217324, -0.34356037, 0.16750261, 0.89696616)
+bones/8/rotation = Quaternion(0.006661471, -0.0018515715, -0.69928867, 0.71480596)
+bones/9/rotation = Quaternion(-0.5585499, 0.02912964, 0.7275064, 0.39737633)
+bones/10/rotation = Quaternion(2.8688545e-08, 3.6530487e-08, 0.39770094, 0.9175151)
+bones/12/rotation = Quaternion(-0.21030793, 0.37539917, -0.12394333, 0.89413875)
+bones/13/rotation = Quaternion(0.006948076, 0.000668444, 0.699287, 0.714807)
+bones/14/rotation = Quaternion(-0.014827106, -0.029859101, -0.0008213247, 0.9994438)
+bones/15/position = Vector3(-0.17094508, 0.11361479, 0.0006552193)
+bones/15/rotation = Quaternion(0.9928063, -0.030351417, 0.028678704, 0.112213954)
+bones/16/rotation = Quaternion(0.3621926, -6.6019616e-08, 2.5156737e-07, 0.93210334)
+bones/17/rotation = Quaternion(-0.58376086, 0.10864422, -0.013603193, 0.80450904)
+bones/18/rotation = Quaternion(-8.5129235e-05, 0.92022014, -0.39140144, 1.9337835e-05)
+bones/19/position = Vector3(0.17094508, 0.11311913, -0.0006559323)
+bones/19/rotation = Quaternion(0.99192923, 0.055884592, 0.06719245, 0.09186157)
+bones/20/rotation = Quaternion(0.30942926, 6.259841e-08, -2.1593087e-07, 0.9509225)
+bones/21/rotation = Quaternion(-0.56418157, -0.107485674, 0.044764306, 0.8173996)
+bones/22/rotation = Quaternion(-6.218525e-07, 0.9195164, -0.39305174, 1.921394e-07)
+
+[node name="BoneAttachmentRightHand" parent="Model/Rig_Medium/Skeleton3D" index="9" unique_id=1273149666]
 visible = false
 
 [node name="AnimationPlayer" parent="Model" index="1" unique_id=581732960]
@@ -692,6 +752,7 @@ libraries/ = SubResource("AnimationLibrary_8881j")
 
 [node name="AnimationTree" parent="Model" index="2" unique_id=452299851]
 tree_root = SubResource("AnimationNodeBlendTree_fwrtk")
+parameters/Main/attack/TimeScale/scale = 1.3999999999999986
 
 [node name="WeaponHolder" parent="Model" index="3" unique_id=1926013020]
 starting_weapon = ExtResource("4_yayu7")
