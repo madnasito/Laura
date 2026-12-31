@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="LockOnSettings" format=3]
+
+[ext_resource type="Script" uid="uid://coiyoltkbxlmo" path="res://characters/adventure/scripts/lock_on_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+target_group = &"lockable_enemies"
+max_distance = 14.0
+break_distance = 18.0
+lock_point_node_name = ^"LockOnPoint"
+fallback_height = 1.4
+free_priority = 10
+focus_priority = 20
+pitch_limits_deg = Vector2(-35, 45)
+rotation_smooth = 12.0
+aim_vertical_bias = 0.25
+allow_stick_switch = true
+switch_stick_threshold = 0.65
+switch_cooldown = 0.25

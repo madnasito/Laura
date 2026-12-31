@@ -1,10 +1,41 @@
 [gd_scene format=3 uid="uid://bm3wacejthlon"]
 
 [ext_resource type="Script" uid="uid://bwswr0vc0w06k" path="res://characters/adventure/scripts/adventure_character.gd" id="1_mdhv6"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_pcam_host"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_pcam_3d"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_pcam_tween"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="5_cam_res"]
+[ext_resource type="Script" uid="uid://c6eualbcd51ok" path="res://characters/adventure/scripts/lock_on_camera_controller.gd" id="6_lock_ctrl"]
+[ext_resource type="Resource" path="res://characters/adventure/data/default_lock_on_settings.tres" id="7_lock_cfg"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1vivr"]
 radius = 0.578125
 height = 2.386963
+
+[sub_resource type="Resource" id="Resource_free_tween"]
+script = ExtResource("4_pcam_tween")
+duration = 0.3
+transition = 1
+ease = 2
+
+[sub_resource type="Resource" id="Resource_free_cam"]
+script = ExtResource("5_cam_res")
+fov = 75.0
+
+[sub_resource type="Resource" id="Resource_focus_tween"]
+script = ExtResource("4_pcam_tween")
+duration = 0.25
+transition = 1
+ease = 2
+
+[sub_resource type="Resource" id="Resource_focus_cam"]
+script = ExtResource("5_cam_res")
+h_offset = 0.55
+v_offset = 0.25
+fov = 68.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_detector"]
+radius = 14.0
 
 [node name="AdventureCharacter" type="CharacterBody3D" unique_id=2115637089]
 collision_mask = 3
@@ -14,13 +45,63 @@ script = ExtResource("1_mdhv6")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2043663, 0)
 shape = SubResource("CapsuleShape3D_1vivr")
 
-[node name="CameraPivot" type="SpringArm3D" parent="." unique_id=1979901153]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=536911405]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4509873, 0)
-collision_mask = 2
-spring_length = 6.0
-
-[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1182765976]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3369412, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 6)
 current = true
+
+[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1842670912]
+script = ExtResource("2_pcam_host")
+
+[node name="FreePhantomCamera" type="Node3D" parent="." unique_id=2006128907 node_paths=PackedStringArray("follow_target")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 6)
+script = ExtResource("3_pcam_3d")
+priority = 10
+follow_mode = 6
+follow_target = NodePath("..")
+tween_resource = SubResource("Resource_free_tween")
+tween_on_load = false
+camera_3d_resource = SubResource("Resource_free_cam")
+follow_offset = Vector3(0, 2.45, 0)
+spring_length = 6.0
+collision_mask = 2
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="FocusPhantomCamera" type="Node3D" parent="." unique_id=313919309 node_paths=PackedStringArray("follow_target")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 5.2)
+script = ExtResource("3_pcam_3d")
+priority = 0
+follow_mode = 6
+follow_target = NodePath("..")
+tween_resource = SubResource("Resource_focus_tween")
+tween_on_load = false
+camera_3d_resource = SubResource("Resource_focus_cam")
+follow_offset = Vector3(0, 2.35, 0)
+spring_length = 5.2
+collision_mask = 2
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="TargetDetector" type="Area3D" parent="." unique_id=1394632917]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TargetDetector" unique_id=456076933]
+shape = SubResource("SphereShape3D_detector")
+debug_color = Color(1, 0.46982425, 0.47103506, 0.41960785)
+
+[node name="LockOnIndicator" type="Sprite3D" parent="." unique_id=2045933883]
+visible = false
+billboard = 1
+no_depth_test = true
+
+[node name="LockOnController" type="Node" parent="." unique_id=1652198341 node_paths=PackedStringArray("free_pcam", "focus_pcam", "target_detector", "lock_on_indicator", "camera")]
+unique_name_in_owner = true
+script = ExtResource("6_lock_ctrl")
+settings = ExtResource("7_lock_cfg")
+free_pcam = NodePath("../FreePhantomCamera")
+focus_pcam = NodePath("../FocusPhantomCamera")
+target_detector = NodePath("../TargetDetector")
+lock_on_indicator = NodePath("../LockOnIndicator")
+camera = NodePath("../Camera3D")

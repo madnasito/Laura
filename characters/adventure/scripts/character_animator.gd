@@ -23,6 +23,8 @@ var vertical_speed := 0.0
 var is_attacking := false
 var combo_buffered := false
 var is_blocking := false
+var is_focused := false
+var move_input_2d := Vector2.ZERO
 var is_hit := false
 var is_dead := false
 
@@ -54,6 +56,8 @@ func _physics_process(_delta: float) -> void:
 	var max_speed: float = character.get("move_speed") if "move_speed" in character else 8.0
 	speed_ratio = clampf(horizontal_velocity.length() / max_speed, 0.0, 1.0)
 	set("parameters/Main/movement/movement/blend_position", speed_ratio)
+	if is_focused:
+		set("parameters/Main/focused/movement/blend_position", move_input_2d)
 	
 	# ── STATE TRANSITION CLEANUP ──
 	# Reset combo only when leaving "attack" so buffered clicks on landing are preserved

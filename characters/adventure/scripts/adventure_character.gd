@@ -23,8 +23,9 @@ extends CharacterBody3D
 @export var coyote_time := 0.12
 @export var jump_buffer_time := 0.12
 
-@onready var _camera_pivot: SpringArm3D = %CameraPivot
-@onready var _camera:Camera3D = %Camera3D
+@onready var _free_pcam: PhantomCamera3D = %FreePhantomCamera
+@onready var _camera: Camera3D = %Camera3D
+@onready var _lock_on: LockOnCameraController = %LockOnController
 #@onready var _skin = %Model
 
 var _camera_input_direction := Vector2.ZERO
@@ -55,11 +56,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		_camera_input_direction.y *= -1
 	
 func _handle_movement(delta: float) -> void:
-	var joy_camera := Input.get_vector("camera_left", "camera_right", "camera_up", "camera_down")
-	_camera_pivot.rotation.x += (_camera_input_direction.y - joy_camera.y * controller_sensitivity) * delta
-	_camera_pivot.rotation.x = clamp(_camera_pivot.rotation.x, -PI / 6.0, PI / 3.0)
-	_camera_pivot.rotation.y -= (_camera_input_direction.x + joy_camera.x * controller_sensitivity) * delta
-	
+	var locked_on := _lock_on != null and _lock_on.is_locked_on()
+	if not locked_on:
+		var joy_camera := Input.get_vector("camera_left", "camera_right", "camera_up", "camera_down")
+		if _free_pcam and (_lock_on == null or _lock_on.is_pcam_ready(_free_pcam)):
+			var rot := _free_pcam.get_third_person_rotation()
+			rot.x += (_camera_input_direction.y - joy_camera.y * controller_sensitivity) * delta
+			rot.x = clampf(rot.x, -PI / 6.0, PI / 3.0)
+			rot.y -= (_camera_input_direction.x + joy_camera.x * controller_sensitivity) * delta
+			rot.z = 0.0
+			_free_pcam.set_third_person_rotation(rot)
 	_camera_input_direction = Vector2.ZERO
 	
 	var grounded := is_on_floor()
@@ -75,6 +81,9 @@ func _handle_movement(delta: float) -> void:
 	
 	var raw_input := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down", 0.15)
 	var input_strength := raw_input.length()
+	if animator:
+		animator.is_focused = locked_on
+		animator.move_input_2d = Vector2(raw_input.x, -raw_input.y)
 	
 	var forward := _camera.global_basis.z
 	forward.y = 0.0
@@ -113,7 +122,12 @@ func _handle_movement(delta: float) -> void:
 	
 	var can_turn := (speed_factor > 0.0) or (animator != null and animator.can_turn)
 	if can_turn:
-		if move_direction.length() > 0.2:
+		if locked_on:
+			var to_target := _lock_on.get_target_lock_position() - global_position
+			to_target.y = 0.0
+			if to_target.length_squared() > 0.001:
+				_last_movement_direction = to_target.normalized()
+		elif move_direction.length() > 0.2:
 			_last_movement_direction = move_direction
 		var target_angle := Vector3.BACK.signed_angle_to(_last_movement_direction, Vector3.UP)
 		$Model.global_rotation.y = lerp_angle($Model.global_rotation.y, target_angle, rotation_speed * delta)
