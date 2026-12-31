@@ -73,17 +73,22 @@ func _handle_movement(delta: float) -> void:
 	else:
 		_jump_buffer_timer = maxf(_jump_buffer_timer - delta, 0.0)
 	
-	var raw_input := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var raw_input := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down", 0.15)
+	var input_strength := raw_input.length()
 	
 	var forward := _camera.global_basis.z
+	forward.y = 0.0
+	forward = forward.normalized()
 	var right := _camera.global_basis.x
+	right.y = 0.0
+	right = right.normalized()
 	
 	var move_direction := forward * raw_input.y + right * raw_input.x
-	move_direction.y = 0.0
-	move_direction = move_direction.normalized()
+	if move_direction.length_squared() > 0.0:
+		move_direction = move_direction.normalized()
 	
 	var speed_factor: float = animator.movement_multiplier if animator else 1.0
-	var target_speed := move_speed * speed_factor
+	var target_speed := move_speed * speed_factor * input_strength
 	
 	var y_velocity := velocity.y
 	velocity.y = 0.0
