@@ -14,8 +14,8 @@ extends CharacterBody3D
 @export var acceleration := 38.0
 @export var deceleration := 45.0
 @export var rotation_speed := 16.0
-@export var jump_impulse := 15.0
-@export var gravity := 45.0
+@export var jump_impulse := 25.0
+@export var gravity := 35.0
 @export var fall_gravity_multiplier := 1.6
 @export_range(0.0, 1.0) var jump_cut_multiplier := 0.45
 @export_range(0.0, 1.0) var air_control := 0.65 # Air steering acceleration multiplier

@@ -3,7 +3,7 @@ class_name CharacterAnimator
 extends AnimationTree
 
 @export_group("Arcade Combat")
-@export_range(0.0, 1.0) var attack_move_multiplier := 0.35
+@export_range(0.0, 1.0) var attack_move_multiplier := 0.0
 @export_range(0.0, 1.0) var block_move_multiplier := 0.45
 
 var character: CharacterBody3D
