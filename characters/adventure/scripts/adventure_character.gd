@@ -8,6 +8,7 @@ extends CharacterBody3D
 
 @export_group("Camera")
 @export_range(0.0, 1.0) var mouse_sensitivity := 0.25
+@export_range(0.1, 10.0) var controller_sensitivity := 2.5
 
 @export_group("movement")
 @export var move_speed := 8.0
@@ -54,9 +55,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_camera_input_direction.y *= -1
 	
 func _handle_movement(delta: float) -> void:
-	_camera_pivot.rotation.x += _camera_input_direction.y * delta
+	var joy_camera := Input.get_vector("camera_left", "camera_right", "camera_up", "camera_down")
+	_camera_pivot.rotation.x += (_camera_input_direction.y - joy_camera.y * controller_sensitivity) * delta
 	_camera_pivot.rotation.x = clamp(_camera_pivot.rotation.x, -PI / 6.0, PI / 3.0)
-	_camera_pivot.rotation.y -= _camera_input_direction.x * delta
+	_camera_pivot.rotation.y -= (_camera_input_direction.x + joy_camera.x * controller_sensitivity) * delta
 	
 	_camera_input_direction = Vector2.ZERO
 	
