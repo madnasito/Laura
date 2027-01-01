@@ -4,6 +4,7 @@ extends AnimationTree
 
 @export_group("Arcade Combat")
 @export_range(0.0, 1.0) var attack_move_multiplier := 0.0
+@export_range(0.0, 1.0) var air_attack_move_multiplier := 1.0
 @export_range(0.0, 1.0) var block_move_multiplier := 0.45
 
 var character: CharacterBody3D
@@ -79,7 +80,7 @@ var movement_multiplier: float:
 		if current == "movement" or current == "jumping" or current == "focused":
 			return 1.0
 		elif current == "attack":
-			return attack_move_multiplier
+			return attack_move_multiplier if is_on_floor else air_attack_move_multiplier
 		elif current == "block":
 			return block_move_multiplier
 		return 0.0 # Hit reactions, death = 0%
@@ -96,7 +97,13 @@ func set_blocking(active: bool) -> void:
 	is_blocking = active
 
 func request_attack() -> void:
-	if is_dead or is_hit or is_blocking or not is_on_floor:
+	if is_dead or is_hit or is_blocking:
+		return
+	if not is_on_floor:
+		if playback and playback.get_current_node() == "attack":
+			return
+		combo_step = 1
+		is_attacking = true
 		return
 	# Increment combo step (capped at 3)
 	combo_step = mini(combo_step + 1, 3)
