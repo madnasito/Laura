@@ -1,11 +1,16 @@
 [gd_scene format=3 uid="uid://byejfwsdp8ma"]
 
+[ext_resource type="PackedScene" uid="uid://cjl7w6uf0x24c" path="res://assets/3d/characters/skeletons/characters/necromancer.glb" id="1_ltvjr"]
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_k4nkg"]
 
 [node name="EnemyBase" type="CharacterBody3D" unique_id=606570216 groups=["lockable_enemies"]]
 
 [node name="LockOnPoint" type="Marker3D" parent="." unique_id=961738214]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+
+[node name="necromancer" parent="LockOnPoint" unique_id=1895246699 instance=ExtResource("1_ltvjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3944001, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1069143215]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9976729, 0)
