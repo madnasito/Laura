@@ -1,4 +1,4 @@
-[gd_resource type="AnimationNodeStateMachine" format=3]
+[gd_resource type="AnimationNodeStateMachine" format=3 uid="uid://bt4t1ersebjke"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xucvn"]
 animation = &"melee/melee_block"

@@ -8,11 +8,14 @@ extends AnimationTree
 
 @export_group("Components")
 @export var parry_controller: ParryController
+@export var dodge_controller: DodgeController
 
 var character: CharacterBody3D
 var playback: AnimationNodeStateMachinePlayback
+var focused_playback: AnimationNodeStateMachinePlayback
 var _weapon_holder: WeaponHolder
 var _prev_state: StringName = &""
+var _prev_focused_state: StringName = &""
 
 # character state vars
 var is_on_floor := true
@@ -27,10 +30,12 @@ var is_attacking := false
 var combo_buffered := false
 var is_focused := false
 var move_input_2d := Vector2.ZERO
+var move_direction := Vector3.ZERO
+var facing_direction := Vector3.BACK
 var is_hit := false
 var is_dead := false
 
-# Advance-expression bridge for optional ParryController node
+# Advance-expression bridge for optional ParryController / DodgeController nodes
 var is_parrying: bool:
 	get:
 		return parry_controller != null and parry_controller.is_parrying
@@ -39,6 +44,10 @@ var parry_succeeded: bool:
 	get:
 		return parry_controller != null and parry_controller.succeeded
 
+var is_dodging: bool:
+	get:
+		return dodge_controller != null and dodge_controller.is_dodging
+
 # ── Combo Step (0 = Not attacking, 1 = Attack 1, 2 = Attack 2, 3 = Attack 3) ──
 var combo_step := 0
 
@@ -46,6 +55,7 @@ var combo_step := 0
 
 func _ready() -> void:
 	playback = get("parameters/Main/playback")
+	focused_playback = get("parameters/Main/focused/playback")
 	if get_parent():
 		_weapon_holder = get_parent().find_child("WeaponHolder", false, false) as WeaponHolder
 
@@ -81,7 +91,15 @@ func _physics_process(_delta: float) -> void:
 				reset_attack()
 			elif _prev_state == &"block" and parry_controller:
 				parry_controller.reset()
+			elif _prev_state == &"focused" and dodge_controller:
+				dodge_controller.end_dodge()
 			_prev_state = current_state
+		if focused_playback:
+			var current_focused := StringName(focused_playback.get_current_node()) if current_state == &"focused" else &""
+			if current_focused != _prev_focused_state:
+				if _prev_focused_state == &"dodge" and dodge_controller:
+					dodge_controller.end_dodge()
+				_prev_focused_state = current_focused
 	
 
 var movement_multiplier: float:
@@ -103,8 +121,14 @@ var can_turn: bool:
 # ----- COMBAT ACTIONS -----
 
 # Combat State Setters (called by Knight or Input)
+func is_in_focused_dodge() -> bool:
+	return (
+		playback != null and playback.get_current_node() == "focused"
+		and focused_playback != null and focused_playback.get_current_node() == "dodge"
+	)
+
 func request_attack() -> void:
-	if is_dead or is_hit or is_parrying:
+	if is_dead or is_hit or is_parrying or is_dodging:
 		return
 	if not is_on_floor:
 		if playback and playback.get_current_node() == "attack":

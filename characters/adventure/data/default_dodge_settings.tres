@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DodgeSettings" format=3]
+
+[ext_resource type="Script" path="res://characters/adventure/scripts/dodge_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+input_action = &"dodge"
+dash_speed = 12.0
+cooldown = 0.15
+neutral_input = Vector2(0, -1)
+require_on_floor = true
+require_move_input = true

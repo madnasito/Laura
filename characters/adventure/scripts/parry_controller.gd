@@ -23,7 +23,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func request_parry() -> void:
 	if not settings or not animator:
 		return
-	if is_parrying or animator.is_dead or animator.is_hit:
+	if is_parrying or animator.is_dead or animator.is_hit or animator.is_dodging:
 		return
 	if settings.require_on_floor and not animator.is_on_floor:
 		return

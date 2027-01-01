@@ -95,6 +95,9 @@ func _handle_movement(delta: float) -> void:
 	var move_direction := forward * raw_input.y + right * raw_input.x
 	if move_direction.length_squared() > 0.0:
 		move_direction = move_direction.normalized()
+	if animator:
+		animator.move_direction = move_direction
+		animator.facing_direction = _last_movement_direction
 	
 	var speed_factor: float = animator.movement_multiplier if animator else 1.0
 	var target_speed := move_speed * speed_factor * input_strength
@@ -106,6 +109,8 @@ func _handle_movement(delta: float) -> void:
 	velocity = velocity.move_toward(move_direction * target_speed, effective_accel * delta)
 	
 	var active_gravity := -gravity * (fall_gravity_multiplier if y_velocity < 0.0 else 1.0)
+	if animator and animator.is_in_focused_dodge() and animator.dodge_controller:
+		velocity = animator.dodge_controller.get_dash_velocity()
 	velocity.y = y_velocity + active_gravity * delta
 	
 	if Input.is_action_just_released("jump") and velocity.y > 0.0:
