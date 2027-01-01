@@ -1,0 +1,69 @@
+[gd_resource type="AnimationNodeStateMachine" format=3 uid="uid://bbqn8y4mo7ljn"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mam14"]
+animation = &"movement_basic/jump_idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_stehk"]
+animation = &"movement_basic/jump_land"
+use_custom_timeline = true
+timeline_length = 0.16
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4d126"]
+animation = &"movement_basic/jump_start"
+use_custom_timeline = true
+timeline_length = 0.14
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xcpnp"]
+xfade_time = 0.06
+switch_mode = 2
+advance_mode = 2
+advance_expression = "vertical_speed <= 0.0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_x33sk"]
+xfade_time = 0.04
+switch_mode = 1
+advance_mode = 2
+advance_expression = "is_on_floor and speed_ratio <= 0.15"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_je17n"]
+xfade_time = 0.03
+advance_mode = 2
+advance_expression = "vertical_speed > 0.0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ud8yr"]
+xfade_time = 0.05
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8fprf"]
+xfade_time = 0.05
+advance_mode = 2
+advance_expression = "vertical_speed <= 0.0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jstart_land"]
+xfade_time = 0.04
+advance_mode = 2
+advance_expression = "is_on_floor"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jidle_end_run"]
+xfade_time = 0.05
+advance_mode = 2
+advance_expression = "is_on_floor and speed_ratio > 0.15"
+
+[resource]
+states/End/position = Vector2(912, 231)
+states/Start/position = Vector2(98, 100)
+states/movement_basic_jump_idle/node = SubResource("AnimationNodeAnimation_mam14")
+states/movement_basic_jump_idle/position = Vector2(607, 100)
+states/movement_basic_jump_land/node = SubResource("AnimationNodeAnimation_stehk")
+states/movement_basic_jump_land/position = Vector2(607, 231)
+states/movement_basic_jump_start/node = SubResource("AnimationNodeAnimation_4d126")
+states/movement_basic_jump_start/position = Vector2(312, 176)
+transitions = ["movement_basic_jump_start", "movement_basic_jump_idle", SubResource("AnimationNodeStateMachineTransition_xcpnp"), "movement_basic_jump_idle", "movement_basic_jump_land", SubResource("AnimationNodeStateMachineTransition_x33sk"), "Start", "movement_basic_jump_start", SubResource("AnimationNodeStateMachineTransition_je17n"), "movement_basic_jump_land", "End", SubResource("AnimationNodeStateMachineTransition_ud8yr"), "Start", "movement_basic_jump_idle", SubResource("AnimationNodeStateMachineTransition_8fprf"), "movement_basic_jump_start", "movement_basic_jump_land", SubResource("AnimationNodeStateMachineTransition_jstart_land"), "movement_basic_jump_idle", "End", SubResource("AnimationNodeStateMachineTransition_jidle_end_run")]
+graph_offset = Vector2(0, 34.794968)

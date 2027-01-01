@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c8gvbqqbio43c" path="res://world.tscn" id="1_scm0b"]
 [ext_resource type="PackedScene" uid="uid://ju1rt6u5m4st" path="res://characters/adventure/knight/knight.tscn" id="2_k4nkg"]
+[ext_resource type="PackedScene" uid="uid://byejfwsdp8ma" path="res://characters/npc/enemies/base/enemy_base.tscn" id="3_6mm5n"]
 
 [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_830l2"]
 _shader_parameters = {
@@ -59,3 +60,6 @@ metadata/_edit_lock_ = true
 
 [node name="Knight" parent="." index="3" unique_id=2115637089 instance=ExtResource("2_k4nkg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2021565, 0, -4.2009525)
+
+[node name="EnemyBase" parent="." index="4" unique_id=606570216 instance=ExtResource("3_6mm5n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0418692, -10.411247)

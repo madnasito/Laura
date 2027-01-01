@@ -1,0 +1,136 @@
+[gd_resource type="AnimationNodeBlendTree" format=3 uid="uid://d3h4c4kt6dmlx"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_7j6x2"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pyuko"]
+animation = &"melee/melee_1h_attack_slice_diagonal"
+use_custom_timeline = true
+timeline_length = 0.65
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_prcrc"]
+animation = &"melee/melee_1h_attack_slice_horizontal"
+use_custom_timeline = true
+timeline_length = 0.75
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dahl5"]
+animation = &"melee/melee_2h_attack_stab"
+use_custom_timeline = true
+timeline_length = 0.72
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lap0e"]
+xfade_time = 0.02
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fa6k2"]
+xfade_time = 0.05
+switch_mode = 2
+advance_mode = 2
+advance_expression = "combo_step >= 2"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ktnde"]
+xfade_time = 0.05
+switch_mode = 2
+advance_mode = 2
+advance_expression = "combo_step >= 3"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_x5r23"]
+xfade_time = 0.05
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_k3uhc"]
+xfade_time = 0.05
+switch_mode = 2
+advance_mode = 2
+advance_expression = "combo_step < 2"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0urud"]
+xfade_time = 0.05
+switch_mode = 2
+advance_mode = 2
+advance_expression = "combo_step < 3"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_kbkpf"]
+states/End/position = Vector2(985, 184)
+states/Start/position = Vector2(259, 121)
+states/melee_melee_1h_attack_slice_diagonal/node = SubResource("AnimationNodeAnimation_pyuko")
+states/melee_melee_1h_attack_slice_diagonal/position = Vector2(642, 28)
+states/melee_melee_1h_attack_slice_horizontal/node = SubResource("AnimationNodeAnimation_prcrc")
+states/melee_melee_1h_attack_slice_horizontal/position = Vector2(642, 184)
+states/melee_melee_2h_attack_stab/node = SubResource("AnimationNodeAnimation_dahl5")
+states/melee_melee_2h_attack_stab/position = Vector2(259, 28)
+transitions = ["Start", "melee_melee_2h_attack_stab", SubResource("AnimationNodeStateMachineTransition_lap0e"), "melee_melee_2h_attack_stab", "melee_melee_1h_attack_slice_diagonal", SubResource("AnimationNodeStateMachineTransition_fa6k2"), "melee_melee_1h_attack_slice_diagonal", "melee_melee_1h_attack_slice_horizontal", SubResource("AnimationNodeStateMachineTransition_ktnde"), "melee_melee_1h_attack_slice_horizontal", "End", SubResource("AnimationNodeStateMachineTransition_x5r23"), "melee_melee_2h_attack_stab", "End", SubResource("AnimationNodeStateMachineTransition_k3uhc"), "melee_melee_1h_attack_slice_diagonal", "End", SubResource("AnimationNodeStateMachineTransition_0urud")]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yvo3p"]
+animation = &"melee/end_spin"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6ud8k"]
+animation = &"melee/init_spin"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_y30ik"]
+animation = &"melee/melee_2h_attack_spinning"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kbkpf"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bc4rl"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yrajk"]
+xfade_time = 0.3
+switch_mode = 1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pbbql"]
+switch_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_7j6x2"]
+states/Start/position = Vector2(64, 100)
+states/melee_end_spin/node = SubResource("AnimationNodeAnimation_yvo3p")
+states/melee_end_spin/position = Vector2(739, 100)
+states/melee_init_spin/node = SubResource("AnimationNodeAnimation_6ud8k")
+states/melee_init_spin/position = Vector2(218, 100)
+states/melee_melee_2h_attack_spinning/node = SubResource("AnimationNodeAnimation_y30ik")
+states/melee_melee_2h_attack_spinning/position = Vector2(467, 100)
+transitions = ["Start", "melee_init_spin", SubResource("AnimationNodeStateMachineTransition_kbkpf"), "melee_init_spin", "melee_melee_2h_attack_spinning", SubResource("AnimationNodeStateMachineTransition_bc4rl"), "melee_melee_2h_attack_spinning", "melee_end_spin", SubResource("AnimationNodeStateMachineTransition_yrajk"), "melee_end_spin", "End", SubResource("AnimationNodeStateMachineTransition_pbbql")]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_l4pj2"]
+xfade_time = 0.02
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mpmvt"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4v82b"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_l0xs5"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_bonn8"]
+states/basic/node = SubResource("AnimationNodeStateMachine_kbkpf")
+states/basic/position = Vector2(432, 40)
+states/spin/node = SubResource("AnimationNodeStateMachine_7j6x2")
+states/spin/position = Vector2(432, 150)
+transitions = ["Start", "basic", SubResource("AnimationNodeStateMachineTransition_l4pj2"), "basic", "End", SubResource("AnimationNodeStateMachineTransition_mpmvt"), "spin", "End", SubResource("AnimationNodeStateMachineTransition_4v82b"), "Start", "spin", SubResource("AnimationNodeStateMachineTransition_l0xs5")]
+
+[resource]
+graph_offset = Vector2(-739, 100.6942)
+nodes/state/node = SubResource("AnimationNodeStateMachine_bonn8")
+nodes/state/position = Vector2(-180, 60)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_7j6x2")
+nodes/TimeScale/position = Vector2(100, 140)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"state"]
