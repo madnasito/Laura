@@ -5,7 +5,9 @@ extends AnimationTree
 @export_group("Arcade Combat")
 @export_range(0.0, 1.0) var attack_move_multiplier := 0.0
 @export_range(0.0, 1.0) var air_attack_move_multiplier := 1.0
-@export_range(0.0, 1.0) var block_move_multiplier := 0.0
+
+@export_group("Components")
+@export var parry_controller: ParryController
 
 var character: CharacterBody3D
 var playback: AnimationNodeStateMachinePlayback
@@ -23,11 +25,19 @@ var vertical_speed := 0.0
 # Action flags (input/combat)
 var is_attacking := false
 var combo_buffered := false
-var is_blocking := false
 var is_focused := false
 var move_input_2d := Vector2.ZERO
 var is_hit := false
 var is_dead := false
+
+# Advance-expression bridge for optional ParryController node
+var is_parrying: bool:
+	get:
+		return parry_controller != null and parry_controller.is_parrying
+
+var parry_succeeded: bool:
+	get:
+		return parry_controller != null and parry_controller.succeeded
 
 # ── Combo Step (0 = Not attacking, 1 = Attack 1, 2 = Attack 2, 3 = Attack 3) ──
 var combo_step := 0
@@ -69,6 +79,8 @@ func _physics_process(_delta: float) -> void:
 				_deactivate_weapon_hitbox()
 				combo_step = 0
 				reset_attack()
+			elif _prev_state == &"block" and parry_controller:
+				parry_controller.reset()
 			_prev_state = current_state
 	
 
@@ -81,9 +93,7 @@ var movement_multiplier: float:
 			return 1.0
 		elif current == "attack":
 			return attack_move_multiplier if is_on_floor else air_attack_move_multiplier
-		elif current == "block":
-			return block_move_multiplier
-		return 0.0 # Hit reactions, death = 0%
+		return 0.0 # Block/parry, hit reactions, death = 0%
 
 var can_turn: bool:
 	get:
@@ -93,11 +103,8 @@ var can_turn: bool:
 # ----- COMBAT ACTIONS -----
 
 # Combat State Setters (called by Knight or Input)
-func set_blocking(active: bool) -> void:
-	is_blocking = active
-
 func request_attack() -> void:
-	if is_dead or is_hit or is_blocking:
+	if is_dead or is_hit or is_parrying:
 		return
 	if not is_on_floor:
 		if playback and playback.get_current_node() == "attack":

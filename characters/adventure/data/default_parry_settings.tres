@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ParrySettings" format=3]
+
+[ext_resource type="Script" path="res://characters/adventure/scripts/parry_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+input_action = &"block"
+window_duration = 0.2
+require_on_floor = true
+allow_from_attack = false
